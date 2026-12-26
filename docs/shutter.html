@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旋转挡板 · 机械设计试验台</title>
+<link href="assets/blade.css" rel="stylesheet"></head>
+<body>
+<header><nav><strong>SP 300 <i>/</i> MECH</strong><a href="index.html">← 返回整机</a><a href="cad/BLADE.svg" target="_blank" rel="noopener">尺寸图 ↗</a><button id="csv">导出轨迹 ↓</button></nav></header>
+<main>
+<section class="intro"><div><h1>旋转挡板的行程校核</h1>
+<p>预溅射时要遮住靶，沉积时要让开直视线。探头改了位置，沿途还能通过吗？</p></div>
+<span id="decision" role="status"></span></section>
+<div id="presets" role="group" aria-label="载入尺寸方案">
+<button data-key="base">基准设计</button><button data-key="hit">途中碰撞</button><button data-key="small">挡板偏小</button><button data-key="short">开角不足</button><button data-key="slack">止挡松动</button><button data-key="hot">热态临界</button></div>
+<div class="layout">
+<section class="box stage"><h2>俯视投影 <small>mm · 局部放大</small><b id="meter"></b></h2>
+<svg viewBox="-300 -215 600 483" id="plan" role="img" aria-label="靶、挡板、探头与摆臂运动">
+<defs><pattern width="25" height="25" id="grid" patternUnits="userSpaceOnUse"><path d="M0 25V0H25" fill="none" stroke="#3696ab" opacity=".12"/></pattern>
+<linearGradient id="steel" x2="90%" y2="55%"><stop stop-color="#5499a6"/><stop offset=".5" stop-color="#92d0ce"/><stop offset="1" stop-color="#41938b"/></linearGradient></defs>
+<circle r="300" fill="#102e48" stroke="#85aab8" stroke-width="4"/><rect x="-300" y="-215" width="600" height="483" fill="url(#grid)"/>
+<path stroke="#698296" stroke-dasharray="12 4 2 4" d="M-300 0H300M0 -215V268"/><circle r="150" stroke="#5b7e95" stroke-width="2" fill="#326583" fill-opacity=".16" stroke-dasharray="8 3"/>
+<g id="trailer" fill="none" stroke="#78cfd3" stroke-dasharray="4 6" opacity=".55"></g>
+<g id="plate">
+ <circle id="shield" stroke="#a6efe8" stroke-width="2" fill="url(#steel)" opacity=".85"/>
+ <line x1="0" y1="-100" class="bar" stroke="#628193" stroke-width="20"/>
+ <line x1="0" y1="-100" class="bar" stroke="#d5e7ee" stroke-width="13"/>
+ <circle r="6" id="hub" fill="#22596a" stroke="white"/>
+ <circle r="12" cy="-100" stroke="#adc8d1" stroke-width="4" fill="#273d51"/>
+</g>
+<path id="arc" fill="none" stroke="#f6e9b3" stroke-width="2" stroke-dasharray="7 4"/>
+<circle id="cone" fill="#f9aa26" fill-opacity=".12" stroke="#ffc96d" stroke-dasharray="5 4" stroke-width="2"/>
+<circle cx="110" r="50" stroke="#f9bd69" stroke-width="1.7" fill="none"/>
+<g id="probe"><circle r="22" fill="#f1ac4d" stroke="white" stroke-width="1.5"/><circle r="13" fill="#3e5263" stroke="#f1ddba" stroke-width="2"/>
+<path d="M22 0H82" stroke="#e9eff6"/><text x="87" y="6">探头</text></g>
+<path fill="none" stroke="#e9eff6" d="M0 -114V-162H-104M135 -52L183 -104H238M-103 110L-139 151H-200"/>
+<text x="-100" y="-171">转轴</text><text x="153" y="-114" fill="#ffce73">靶与束界</text><text x="-197" y="174">晶圆 Ø300</text>
+<text x="-200" y="-182" class="axis">+X →</text><text x="-200" y="-158" class="axis">+Z ↓</text>
+<g id="cursor" fill="none" stroke="#fff" stroke-dasharray="3 4"><line id="sep"/></g>
+</svg>
+<div class="motion"><button id="play">▶ 扫过全程</button><button id="critical">最窄处</button><input id="theta" type="range" min="0" step=".01" aria-label="查看转角"><output id="degree"></output></div>
+<p id="caption"></p></section>
+<section class="box controls"><h2>结构参数 <small>独立试算，不改变主机</small></h2>
+<div id="controls"></div><div id="values"></div>
+<p id="answer"></p>
+</section></div>
+<section class="box lower"><h2>探头净空随转角变化 <small>下界与名义值 · mm</small></h2><div id="readout"></div>
+<svg viewBox="0 0 880 184" id="graph" role="img" aria-label="旋转行程净空变化曲线"></svg>
+<div class="keys"><span>——　误差下界</span><span>┄┄　名义值</span><span>■　小于 2 mm</span></div></section>
+<div class="notes">
+<section class="box"><h2>01　用什么判据？</h2><p>盘厚 3 mm，盘中面比靶下表面低 35 mm。橙色实线是靶外缘，虚线是直线束边界。取盘底面对全靶与整片之间的直线束做截面。闭合时覆盖截面，全开时检查挡盘、臂和轴都已让开。探头和腔壁检查整段行程。四项余量下界均需 ≥ 2 mm，这是本例自设的储备。</p><p>负下界表示无法保证满足要求。看到负数，再对照名义净空判断是否确定相交。探头曲线按解析极值验算，拖动进度仅用于看图。</p>
+<a href="cad/BLADE.svg">查看带尺寸的核查图</a></section>
+<section class="box"><h2>02　误差如何叠加？</h2><p>单独限制轴端定位偏差 0.5 mm、探头位置偏差 0.5 mm、盘半径公差 ±0.2 mm。臂长 L = 148.66 mm。盘心不确定量按 0.5 + 2L sin(角差 / 2) + αLΔT 计算。</p>
+<p>用 <a href="https://otke-cdn.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf#page=10">304 不锈钢材料数据</a>中 20–100 °C 的 α = 16 × 10⁻⁶/K。用冷态最小半径检查覆盖，热态最大半径检查避让。升温是上限，实际温度场未知。</p></section>
+<section class="box"><h2>03　怎样复查？</h2><p>选择“途中碰撞”，先看两端净空，再点“最窄处”。保持盘半径不变，把探头移回 +180 mm，再比较。然后用“热态临界”把温升从 0 K 拉到 80 K。</p><p>基准 STEP 包含七个几何体。图示忽略真空密封、驱动、涂层堆积、翘曲与散射。它只验证教学布局，真实设备仍需冷态和热态检测。</p>
+<a href="cad/BLADE-closed.step" download>闭合 STEP ↓</a>　<a href="cad/BLADE-open.step" download>打开 STEP ↓</a></section></div>
+</main><script src="assets/blade.js"></script><script src="assets/blade.ui.js"></script></body></html>

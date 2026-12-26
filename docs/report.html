@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP 300 | 设备操作与工程验证</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.63 'Microsoft YaHei',sans-serif;color:#112e44;background:#d9e5eb;margin:0}nav{background:#102e46;color:white;text-align:center;padding:14px}a{color:#006566}nav a{color:#91e0d7;margin:0 12px}
+section{max-width:860px;background:white;margin:16px auto;padding:35px 48px;position:relative;break-after:page}section:last-child{break-after:auto}header,footer{display:flex;align-items:center;justify-content:space-between;font:bold 12px/1.5 system-ui;letter-spacing:1px;color:#006666}
+header{border-bottom:2px solid #074a5a;padding-bottom:8px}footer{border-top:1px solid #b2c6ce;padding-top:7px;margin-top:18px;letter-spacing:.3px;color:#456577}
+h1{font-size:27px;line-height:1.28;letter-spacing:-.5px;margin:18px 0 9px}h2{margin:11px 0 5px;color:#095568;font-size:17px}p{margin:5px 0 8px}img{display:block;width:100%;height:auto;max-height:437px;object-fit:contain;margin:11px auto 6px;background:#f3f8fa}figcaption{color:#426074;text-align:center;font-size:12px;margin-bottom:9px}
+article{padding:10px 15px;background:#e6f5f1;border-left:4px solid #008275;margin:10px 0}table{width:100%;border-collapse:collapse;margin-top:9px}td,th{text-align:left;font-size:14px;padding:5px 8px;border-bottom:1px solid #bed0d9}th{background:#16445a;color:white}
+@media(max-width:580px){section{margin:8px auto;padding:14px}h1{font-size:21px}body{font-size:14px}th,td{font-size:12px;padding:3px}nav a{margin:0 5px}}
+@page{size:A4;margin:0}
+@media print{body{background:white;font-size:14.5px;line-height:1.59}nav{display:none}section{padding:12mm 15mm 15mm;margin:0;width:210mm;height:296mm}footer{position:absolute;bottom:9mm;left:15mm;right:15mm}a{text-decoration:none}img{max-height:105mm}h1{font-size:25px}}
+</style></head><body><nav><a href="index.html">返回实训台</a><a href="vacuum.html">调压</a><a href="shutter.html">机械</a><a href="film.html">膜厚</a><a href="guide.pdf">下载 PDF</a></nav>
+<section><header>SP 300　 /　 DC MAGNETRON SPUTTERING <span>01　整机</span></header>
+<h1>从一片基片开始，走完一次直流磁控溅射</h1>
+<p>在 <a href="index.html">整机实训台</a> 选择“标称验证”。左边是腔室剖面，右边是执行顺序，下方显示传感器历史。先手动装一片，再执行完整循环。初看可把时钟设为 12 倍，在关键位置暂停。</p>
+<img src="assets/sputter.png" alt="剖面中出现放电与粒子，挡板已让开"><figcaption>计时沉积阶段。挡板已摆出，转台正在旋转，浅绿色区间标记沉积时段。</figcaption>
+<h2>先找到三条路径</h2>
+<p><b>材料路径</b>　氩等离子体中的离子轰击靶面，溅出的靶材原子可到达基片。切换“靶源”看偏置结构，切换“挡板俯视”查看挡板让位。粒子轨迹只解释方向和遮挡。</p>
+<p><b>抽气路径</b>　先关闭装片门并确认冷却，再经旁路粗抽。分子泵升速后进入本底检查。通氩时继续抽气，节流阀改变腔体看到的有效抽速。</p>
+<p><b>验证路径</b>　在第 3 步暂停，尝试开门，再到记录页查拒绝原因。继续至取片，做面内复测、标准片与转速检查，最后综合判片。暂停只冻结教学时钟。</p>
+<article>第一次练习的通过标志为完整循环 345 个模拟秒，中心累计约 102 nm，密图均值约 90.21 nm。模拟时长不代表真实机台节拍。</article>
+<p>结构参考 <a href="https://snsf.stanford.edu/facilities/fab/fcr/sputter">Stanford Univex 400</a> 的前开门与旋转载台，以及 <a href="https://www.lesker.com/newweb/deposition_sources/technotes_sputtering.cfm?init=skip&amp;section=tech">Lesker 靶源说明</a>。本例为自拟的单靶教学布局。</p>
+<footer>SP 300　·　设备与工艺实训　/　仿真演练，不用于现场操作 <span>01 / 06</span></footer></section>
+<section><header>SP 300　 /　 VACUUM CONTROL <span>02　真空</span></header>
+<h1>压力稳定，能证明氩气流量正常吗？</h1>
+<p>在抽气面板打开“泵阀管线”，比较前级泵、粗抽支路与分子泵的动作顺序。腔压纵轴采用对数坐标，水平段可能是阀位保持、泵升速或气体负荷达到平衡。</p>
+<img src="assets/pumps.png" alt="分子泵和前级泵连接示意"><figcaption>对照高真空阀位与分子泵速度。图中管径和路径仅表达功能关系。</figcaption>
+<h2>用守恒关系核算</h2>
+<p>取有效容积 V = 120 L，气体负荷 Q 的单位为 Pa·L/s，有效抽速 S 的单位为 L/s。定容等温模型满足 V dP/dt = Q − SP，定常时 P = Q/S。粗抽和高真空使用不同的等效参数。</p>
+<article>在约定的标准状态下，1 sccm 对应 101325 / 60000 = 1.68875 Pa·L/s。20 sccm 加上 0.04 的本底负荷，稳在 0.5 Pa 需要约 67.63 L/s。14 sccm 时只需约 47.37 L/s。</article>
+<h2>怎样排除误判</h2>
+<p>打开 <a href="vacuum.html">独立调压实验</a>，改变进气量，再用节流恢复压力。比较两个稳态的阀位和实际流量。再跑“压力不稳”工单，查看节流反馈卡在 26% 后的越限及断电快照。</p>
+<p>依据 <a href="https://www.leybold.com/en-be/knowledge/vacuum-fundamentals/vacuum-generation/calculating-pump-down-time">Leybold 抽空时间说明</a>。这里的开度和有效抽速按线性关系近似，没有泵曲线、管路流导、温度变化和真实压力规响应。单靠腔压不能反推出唯一故障。</p>
+<footer>SP 300　·　压力与阀位　/　模拟阈值不能移作生产设定 <span>02 / 06</span></footer></section>
+<section><header>SP 300　 /　 SHUTTER CLEARANCE <span>03　机械</span></header>
+<h1>挡板在两端都有间隙，为什么还会撞探头？</h1>
+<p>在 <a href="shutter.html">挡板设计</a> 中先做基准扫掠，再选“途中碰撞”。把角度调到起点和终点分别看读数，最后点“最窄处”。保留同一转轴与挡板，只改变探头位置。</p>
+<img src="assets/interference.png" alt="挡板扫掠途中的探头干涉"><figcaption>臂长、盘半径与探头位置共同决定最窄点。负净空表示几何重叠。</figcaption>
+<h2>从平面计算到三维布尔求交</h2>
+<p>取水平面 X、Z，单位为 mm。转轴在 (0, −100)，闭合盘心在 (110, 0)，摆臂长度约 148.66。探头靠近路径一侧。盘心、探头与转轴共线时距离最小，临界转角约为 arctan(110 / 100) = 47.726°。</p>
+<article>把探头从 Z = 180 移到 145。两端名义净空都超过 74 mm，中途却出现约 7.66 mm 的平面干涉。以 3 mm 盘厚做实体求交，重叠体积约 482 mm³。</article>
+<p>另选“挡板偏小”验证闭合遮蔽。挡板增大能改善遮蔽，也会占用扫掠空间。再看“热态临界”与止挡偏差，区分名义值与保守下界。</p>
+<p>工程输出含 <a href="cad/BLADE.svg">尺寸图</a>、<a href="cad/BLADE-closed.step">闭合</a> 及 <a href="cad/BLADE-open.step">打开 STEP</a>。仅含七个关键实体。尚缺驱动力矩、轴向误差、积膜翘曲与真空兼容性验证。</p>
+<footer>SP 300　·　挡板与探头　/　候选几何不改变主机基准布局 <span>03 / 06</span></footer></section>
+<section><header>SP 300　 /　 FAULT ISOLATION <span>04　诊断</span></header>
+<h1>两张片都读出 81.12 nm，应该先调哪一项？</h1>
+<p>分别执行“膜偏薄 A”和“膜偏薄 B”。单看九点均值，两张片无法区分。做 317 点复测，再读一张已知 100 nm 的标准片，同时取独立监控给出的中心累计值。</p>
+<img src="assets/gauge.png" alt="膜厚仪低读，标准片读数也异常"><figcaption>工单 B 的标准片实读 90 nm，独立监控仍为 102 nm。保留原工艺，再查量具。</figcaption>
+<table><tr><th>工单</th><th>九点均值</th><th>标准片</th><th>独立中心</th><th>优先核查</th></tr>
+<tr><td>A</td><td>81.12 nm</td><td>100 nm</td><td>91.8 nm</td><td>靶源与速率</td></tr>
+<tr><td>B</td><td>81.12 nm</td><td>90 nm</td><td>102 nm</td><td>测量增益</td></tr></table>
+<h2>用一次错误措施检验推断</h2>
+<p>在 B 中故意选“校核源速率”。程序仍保留异常片。改选“校正膜厚仪”，再用两张新片验证。原片的隔离记录始终保留。可从 <a href="index.html#replay">排障复演</a> 看一遍，再自己做。</p>
+<article>本例假定单一故障，量具只存在比例误差，独立监控没有漂移。若实际标准片、膜系或监控自身也有误差，要先确认适用性与溯源。本例不支持由一次测量得出唯一现场根因。</article>
+<footer>SP 300　·　参考片与独立通道　/　数据为受控仿真 <span>04 / 06</span></footer></section>
+<section><header>SP 300　 /　 THICKNESS MAPPING <span>05　工艺</span></header>
+<h1>九点全通过，为什么仍要隔离这张片？</h1>
+<p>选择“九点误放行”。中心速率为 0.97 nm/s，沉积 100 s。软件先给出九点初判，再切换至 317 点。特别留意最薄处，而不只看平均值。</p>
+<img src="assets/sampling.png" alt="片上测点、均匀性及标准片对照实验"><figcaption>在独立膜厚实验中切换工况和测点。图示色阶随剂量调整，跨片要对照读数。</figcaption>
+<h2>判断是否遗漏边缘低点</h2>
+<p>教学窗口为均值 84–92 nm、最低 ≥ 78 nm、NU = 100 × (最大值 − 最小值) / (2 × 均值) 小于 13.5%。九点最低约 79.64 nm，密图最低只有 75.50 nm。把外圈测点移向边缘，观察测点数量不变时结论能否改变。</p>
+<article>靶面和基片平行，等效点源在 X = 110 mm，垂直间距 280 mm。用余弦发射和投影得到相对通量，再随转角和时间积分。转动削弱周向差异，仍保留径向变化。</article>
+<p><a href="film.html">独立膜厚实验</a> 给出方位变化、采样和区组试验。三组共 27 张模拟片，另用 20 张独立标称片复核，均值预测 RMSE 约 0.451 nm。留出集只检验标称点，未验证整个窗口。</p>
+<p>317 点覆盖到半径 135 mm，仍会漏掉网格之间或更靠边的异常。未求解真实靶面侵蚀与气相散射。参考 <a href="https://www.mdpi.com/2079-6412/8/9/325">PVD 均匀性综述</a>。</p>
+<footer>SP 300　·　采样与外推　/　片内测点不能充当独立晶圆 <span>05 / 06</span></footer></section>
+<section><header>SP 300　 /　 VERIFICATION <span>06　复验</span></header>
+<h1>从报警快照到人工放行</h1>
+<p>点“记录”查看事件，导出曲线时使用同一工单的片号和模拟时间关联。停机时依次写入触发快照和切断后的反馈，两条数据可能共享时间戳。核对原始顺序，避免把停机后的零转速误判为首发故障。</p>
+<img src="assets/release.png" alt="一片隔离与连续两片复验后等待人工放行"><figcaption>首片隔离。两张新片分别经过装片、抽空、沉积与片外检查，随后停在待签核。</figcaption>
+<h2>四项中止测试</h2>
+<p>转台失速看编码器。冷却异常看流量许可。挡板不到位看指令与行程。压力越限看阀位、压力与供气历史。片未完成时，程序拒绝把它当作有效量测结果。人工中止训练不会消除原工单的待查问题。</p>
+<article>完成标准包括原片隔离、证据保留、错误措施无效、两片重新验证及人工放行。缺少任一必要量测时尝试放行，程序应拒绝请求。标称片未经维修可直接进入签核。</article>
+<p>导出 <a href="data/orders.csv">工单表</a>、<a href="data/trace.csv">时序样本</a>、<a href="data/replay.csv">复演事件</a>。回看本次判断时，依次说明真实部件职能、模型依据、还缺哪些实测。个人实训记录需另行保存。</p>
+<p>所有故障、维护处置、响应时间和放行条件均为教学设定。虚拟隔离不执行实际设备能源操作。整机没有连接控制系统，也没有通过安全或生产验证。</p>
+<footer>SP 300　·　AI 辅助开发　/　独立仿真交付 <span>06 / 06</span></footer></section>
+</body></html>

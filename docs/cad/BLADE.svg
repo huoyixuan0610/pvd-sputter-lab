@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 820" width="1220" height="820" lang="zh">
+<title>旋转挡板与靶基直视线布置核查图</title>
+<defs>
+ <marker id="a" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#18425d"/></marker>
+ <style>text{font:17px 'Microsoft YaHei',sans-serif;fill:#163550} .title{font-size:26px;font-weight:700;fill:white} .m{font-size:20px;font-weight:bold} .g{fill:#007673}.dim{stroke:#18425d;fill:none;stroke-width:1.3;marker-start:url(#a);marker-end:url(#a)}.c{stroke:#8da4b3;stroke-dasharray:11 4 2 4;fill:none}.l{stroke:#294863;stroke-width:2;fill:none}.aux{stroke:#7996ad;fill:none}.teal{fill:#cdf3eb;stroke:#008b7c;stroke-width:2}</style>
+</defs>
+<rect width="1220" height="820" fill="white"/><rect width="1220" height="68" fill="#122e4b"/>
+<text x="26" y="43" class="title">PVD  /  旋转挡板布置与行程</text><text x="920" y="41" style="fill:white">BLADE 01　|　REV A　|　mm</text>
+<text class="m" x="26" y="103">01　俯视 · X / Z</text>
+<g transform="translate(335 427) scale(.96)">
+<circle r="300" fill="#f3f8fb" stroke="#244461" stroke-width="3"/><circle r="310" class="aux"/>
+<circle r="150" class="c"/><path d="M-318 0H318M0 -316V316" class="c"/>
+<g stroke="#8eacb6" fill="#e4eef2" stroke-dasharray="5 4"><circle cx="-109.207" cy=".866" r="82"/><path d="M0 -100L-109.207 .866" stroke-width="20"/></g>
+<path d="M110 0A148.66 148.66 0 0 1 -109.207 .866" stroke="#e77d25" fill="none" stroke-width="3" marker-end="url(#a)"/>
+<circle cx="110" cy="0" r="82" class="teal" fill-opacity=".65"/><circle cx="110" cy="0" r="50" class="l"/>
+<circle cx="95.66" cy="0" r="63.04" fill="none" stroke="#bd6a16" stroke-dasharray="4 3" stroke-width="2"/>
+<path d="M0 -100L110 0" stroke="#477990" stroke-width="20"/><circle cy="-100" r="12" fill="#244662"/>
+<circle cy="180" r="22" fill="#f7c78b" stroke="#b05d06" stroke-width="2"/>
+<path class="aux" d="M0 -100L-70 -160H-227M110 0V-215M0 -100H-251M110 -50L150 -145H251M172 53L198 104H254M0 180H153"/>
+<path d="M0 -206H110M-242 0V-100M0 0V180" class="dim"/>
+<text x="37" y="-217">110</text><text x="-287" y="-43">100</text><text x="-46" y="115">180</text>
+<text x="-221" y="-169">转轴 Ø24</text><text x="157" y="-154">靶 Ø100</text>
+<text x="140" y="125">挡板 Ø164</text><text x="43" y="170">探头 Ø44</text><text x="33" y="225">内壁 Ø600</text>
+<text x="-136" y="27" text-anchor="middle">全开</text><text x="93" y="25" class="g">闭合</text>
+<text x="14" y="80">95°</text><text x="302" y="-9">+X</text><text x="-31" y="282">+Z</text>
+</g>
+<path d="M660 89V752" class="aux"/>
+<text x="687" y="103" class="m">02　侧向投影 · 仅示直视线</text>
+<g transform="translate(890 504) scale(1.24 -1.24)">
+<path d="M-150 0L60 280H160L150 0Z" fill="#fff1da" stroke="#bd6a16" stroke-width="1.4"/>
+<path d="M0 -22V301M110 230V303" class="c"/>
+<rect x="-150" y="-1" width="300" height="1" class="l"/><rect x="60" y="280" width="100" height="8" fill="#617f98"/>
+<rect x="28" y="243.5" width="164" height="3" class="teal"/><path d="M-150 0H-166M60 280H-166M160 280H216M192 243.5H216M-150 0V-26M150 0V-26" class="aux"/>
+<path class="dim" d="M-157 0V280M206 243.5V280M-150 -16H150"/>
+</g>
+<text x="704" y="347">280</text><text x="1149" y="186">36.5</text><text x="880" y="548" text-anchor="middle">Ø300 晶圆</text>
+<text x="971" y="142">靶下表面</text><text x="778" y="194" class="g">盘厚 3</text><text x="938" y="320">靶到整片的</text><text x="938" y="345">直线包络</text>
+<path class="aux" d="M682 577H1196"/><text x="687" y="611" class="m">03　冷态名义尺寸</text>
+<text x="687" y="646">臂中心距 148.66　宽 20　厚 4　底面 Y246.5</text>
+<text x="687" y="679">转轴 (0, −100)　探头 (0, +180)　括号为 X、Z</text>
+<text x="687" y="712">Y243.5 处束心 X95.66　投影半径 63.04</text>
+<text x="687" y="745">盘心轨迹与探头最接近时转角约 47.73°</text>
+<path d="M20 764H1200" class="aux"/>
+<text x="26" y="799">教学布置图　|　零点为晶圆上表面中心　|　尺寸以数字为准　|　省略驱动、密封、紧固及配合，不能据此加工</text>
+</svg>

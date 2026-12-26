@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SP 300 · 磁控溅射实训台</title>
+<link rel="stylesheet" href="assets/station.css"><script defer src="assets/three.r160.min.js"></script>
+<script defer src="assets/film.js"></script><script defer src="assets/control.js"></script><script defer src="assets/scene.js"></script><script defer src="assets/console.js"></script></head>
+<body>
+<header>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#51e6cc" stroke-width="2"><circle cx="18" cy="18" r="16"/><path d="M9 10h18M8 24h20M12 14l-2 6m8-6v6m6-6l2 6"/></svg><div>SP 300<small>DC SPUTTER LAB</small></div></div>
+<nav><a href="#station" class="on" id="home">整机实训</a><a href="#replay" id="replay">排障复演</a><a href="vacuum.html">调压实验 ↗</a><a href="shutter.html">挡板设计 ↗</a><a href="film.html">膜厚实验 ↗</a><a href="guide.pdf">图解手册</a><a href="report.html">工程报告</a></nav>
+<div class="tools"><button id="teach">操作课</button><button id="screen">全屏</button></div></header>
+<section class="bar"><i></i><b id="state"></b><span id="lot"></span><strong id="phase"></strong><span id="time"></span><label>时钟 <select id="speed" aria-label="仿真时钟"><option>1</option><option>4</option><option>12</option><option selected>30</option><option>60</option><option>120</option></select> ×</label><span id="mode">教学模拟</span></section>
+<main>
+<section class="left">
+<div class="module">
+<div id="lens" class="tabs"><button data-v="cut" class="on">腔体剖面</button><button data-v="whole">整机</button><button data-v="top">挡板俯视</button><button data-v="vac">泵阀管线</button><button data-v="gun">靶源</button><button data-v="flat">二维图</button><button data-v="map">膜厚图</button></div>
+<div class="view"><div id="machine"></div><canvas id="flat" hidden></canvas><div id="map" hidden><canvas id="waferPlot"></canvas><span></span></div><div id="stamp"></div></div>
+<div class="route" id="route"></div></div>
+<div class="module chart"><div class="tabs" id="plotTabs"></div><canvas id="trace"></canvas></div>
+</section>
+<aside class="module">
+<div class="job"><select id="job" aria-label="工单"></select><button data-ui="reset">重开</button><button data-ui="lesson">教学</button></div>
+<div class="actions"><button id="run" data-op="go">▶ 连续运行</button><button data-op="pause">暂停</button><button data-op="stop" class="stop">中止</button></div>
+<div class="gauges" id="gauges"></div>
+<div id="msg" role="status"></div>
+<div id="tabs" class="tabs"></div>
+<div id="panel"></div>
+<div class="pad"><button data-ui="save">保存</button><button data-ui="load">恢复</button><button data-ui="events">导出事件</button><button data-ui="data">曲线 CSV</button></div>
+</aside></main>
+<footer>SP 300　/　单靶直流磁控溅射　·　300 mm 晶圆　·　教学模型，未连接设备。所有参数与联锁仅供仿真。<a href="https://github.com/huoyixuan0610/pvd-sputter-lab">GitHub ↗</a></footer>
+<dialog id="lessons"><form method="dialog"><button aria-label="关闭">×</button></form><article></article></dialog>
+<dialog id="replace"><p>重新开始会覆盖当前练习。已保存的进度仍可恢复。</p><form method="dialog"><button value="no">取消</button><button value="yes" class="primary">重新开始</button></form></dialog>
+</body></html>

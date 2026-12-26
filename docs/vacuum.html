@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SP 300 · 真空调压实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#12364e;background:#e9f0f4;font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:.5px}h2{font-size:15px}button,select,input{font:inherit;accent-color:#00837f}button,a{border:1px solid #a4bdc9;border-radius:6px;padding:6px 10px;background:#fff;color:#143851;text-decoration:none;cursor:pointer;font-size:13px;font-weight:600}button:hover,a:hover{background:#ddf4f4;color:#005c5d}button:focus-visible,a:focus-visible{outline:3px solid #ebac44}.active{color:white;background:#087d78;border-color:#087d78}.active:hover{background:#075f62;color:white}.line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.apart{justify-content:space-between}header{background:#0c2b41;color:white;padding:13px max(14px,calc((100% - 1480px)/2))}header b{color:#57e6cb;font:700 19px Consolas,monospace;letter-spacing:2px;padding-right:11px;border-right:1px solid #577688}header a{color:white;background:#204158;border-color:#58778f}small,.muted{color:#4d6c7f;font-size:12px}.tag{font-size:12px;color:#aee9e7}main{max-width:1510px;margin:14px auto;padding:0 15px;display:grid;grid-template-columns:minmax(0,1.57fr) minmax(355px,1fr);gap:13px;align-items:start}section,article{min-width:0;overflow:hidden;background:white;border-radius:10px;border:1px solid #becfd9;box-shadow:0 2px 5px #28404d08}.pad{padding:14px 16px}.head{border-bottom:1px solid #c6d8e0;padding:9px 13px}.left{display:grid;gap:12px}.eyebrow{font-size:12px;letter-spacing:.6px;color:#007b77;font-weight:bold;margin-right:6px}
+#rig{height:clamp(300px,40vh,510px);position:relative;background:#e4eef4;overflow:hidden}#hint{padding:8px 13px;background:#15364c;color:#ebfcff;font-size:12px;min-height:36px}#plot{width:100%;height:197px;display:block}#clock{font:600 14px Consolas,monospace;color:#3e606e}
+.meter{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;background:#13364d;color:white;padding:16px}.meter b{display:block;font:700 clamp(19px,2vw,28px) Consolas,monospace}.meter span{display:block;color:#c1dce8;font-size:12px}.meter #pv{color:#59f2d5}.track{height:6px;border-radius:3px;background:#d7e7ed;margin:7px 0}.track i{display:block;width:0%;height:100%;background:#06998c;border-radius:3px}.block{padding:13px 16px;border-top:1px solid #d6e2e8}.block p{margin:6px 0 8px;color:#365668;font-size:13px}label{font-size:13px;font-weight:bold}input[type=range]{width:100%;margin:7px 0 10px;cursor:pointer}output{color:#006e70;font:bold 16px Consolas,monospace}#proof{margin-top:9px;background:#eef6f7;border-radius:6px;border-left:4px solid #0e8c85;padding:10px;font-variant-numeric:tabular-nums;font-size:13px}#proof p{margin:0}#proof p+p{margin-top:6px}.warning{color:#a34011!important}.result{font-weight:600;color:#006863!important}.stripe{display:grid;grid-template-columns:1fr 1fr;gap:7px}.stripe button{padding:8px 5px}article{grid-column:1/-1}article>div{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}article h2{margin-bottom:5px}article p{font-size:13px;color:#395a6c}code{font:600 13px/1.6 Consolas,monospace}summary{cursor:pointer;font-weight:600}details{border-top:1px solid #d2e1e7;padding:10px 0 0;margin-top:12px}details p{margin:7px 0}.narrow{font-size:12px}
+@media(max-width:930px){main{grid-template-columns:1fr;max-width:790px}article>div{grid-template-columns:1fr}#rig{height:clamp(295px,58vw,420px)}.meter b{font-size:23px}.left{gap:8px}#plot{height:169px}}
+@media(max-width:600px){header{padding:10px}header b{font-size:15px;padding-right:6px}h1{font-size:16px}.tag{display:none}main{padding:0 7px;margin:8px auto;gap:8px}.head{padding:8px}.pad,.block,.meter{padding:11px}.meter b{font-size:19px}.meter span{font-size:11px}button,a{font-size:12px;padding:6px 8px}.eyebrow{display:none}.meter{gap:5px}#plot{height:152px}}
+</style>
+<script defer src="assets/three.r160.min.js"></script>
+<script defer src="assets/film.js"></script>
+<script defer src="assets/control.js"></script>
+<script defer src="assets/scene.js"></script>
+<script defer src="assets/vacuum.js"></script>
+</head>
+<body>
+<header class="line apart"><div class="line"><b>SP 300</b><h1>真空调压实验</h1><span class="tag">独立教学台　/　靶源断电</span></div><a href="index.html">← 返回整机</a></header>
+<main>
+<div class="left">
+<section>
+ <div class="line apart head"><h2><span class="eyebrow">01</span>观察抽气路径</h2><div class="line"><button id="vac" class="active">泵阀</button><button id="cut">剖面</button><button id="whole">整机</button></div></div>
+ <div id="rig"></div>
+ <div id="hint">绿色虚线表示当前抽气路径，粗抽旁路已关闭。点击部件查看作用。</div>
+</section>
+<section>
+ <div class="line apart head"><h2><span class="eyebrow">02</span>腔压响应　<small>Pa · 最近 36 s</small></h2><div class="line"><span id="clock">0.0 s</span><button id="pause">暂停</button><button id="step">走 1 秒</button></div></div>
+ <canvas id="plot" aria-label="横轴为模拟秒，实线为压力，绿色带为窗口，虚线为目标值"></canvas>
+</section>
+</div>
+<section>
+ <div class="meter"><div><span>腔压 / Pa</span><b id="pv"></b></div><div><span>阀位 / %</span><b id="uv"></b></div><div><span>显示 / sccm</span><b id="fv"></b></div></div>
+ <div class="block">
+  <div class="line apart"><h2 id="stable">正在调节</h2><small>0.500 ± 0.005 Pa · 连续 3 s</small></div>
+  <div class="track"><i id="hold"></i></div>
+  <div class="line apart"><h2>把腔压调到 0.5 Pa</h2><div class="line"><button id="manual" class="active">手动</button><button id="pi">自动 PI</button></div></div>
+  <p id="task">把进气保持在 20 sccm。压力偏高时，试着增大抽气阀开度。</p>
+  <div class="line apart"><label for="gate">节流阀开度</label><output id="valve"></output></div>
+  <input id="gate" type="range" min="12" max="100" step=".1" value="45">
+  <div class="line apart"><label for="flow">氩气流量显示</label><output id="meter"></output></div>
+  <input id="flow" type="range" min="6" max="26" step=".5" value="20">
+  <div class="line apart"><small>调节阀门会接管自动控制</small><button id="reset">重置调压</button></div>
+ </div>
+ <div class="block">
+  <h2><span class="eyebrow">03</span>相同腔压，进气量相同吗？</h2>
+  <p>比较两种预置稳态。两者流量计均显示 20 sccm，压力都维持在 0.5 Pa。先看阀位，再独立核查。</p>
+  <div class="stripe"><button data-job="A">样本 A</button><button data-job="B">样本 B</button></div>
+  <div class="line" style="margin-top:9px"><button id="ref">独立流量计</button><button id="identify">辨识抽速</button><button id="csv">导出 CSV</button></div>
+  <div id="proof" aria-live="polite">从 A 开始，记录压力与阀位。再切换到 B 比较。</div>
+  <p class="muted">判断当前样本</p>
+  <div class="stripe"><button data-vote="ok">显示与实际一致</button><button data-vote="low">实际供气偏低</button></div>
+  <p id="result" role="status"></p>
+ </div>
+</section>
+<article class="pad">
+<div>
+ <div><h2>为什么开大阀门能降压？</h2><p>这个虚拟稳压段中，腔体已抽到工作压力附近。进气增加使压力升高，阀开大提高有效抽速。定容等温且输入恒定时，<code>V dP/dt = Q − SP</code>，稳态满足 <code>P = Q/S</code>。这里的 S 是腔口有效抽速。</p></div>
+ <div><h2>怎么估算阀位？</h2><p>教学参数取 <code>V = 120 L</code>，背景气载 <code>Q₀ = 0.04 Pa·L/s</code>。按标准压力 101325 Pa、等温换算，1 sccm 对应 <code>1.68875 Pa·L/s</code>。设阀位比例为 u，<code>S = 100u L/s</code>。用实流量而非面板示数计算气载。</p></div>
+ <div><h2>能说明什么？</h2><p>两组稳态展示反馈对供气偏差的补偿。真实系统还有压力规漂移、阀特性、抽气管道流导、壁面放气和传感器时延。模型只考察压强与气载，未模拟放电、材料反应或安全许可。所有操作仅在浏览器内进行。</p></div>
+</div>
+<details><summary>展开三点辨识与控制器说明</summary><p>辨识使用虚拟副本，保持输入不变，将副本初始压力设为当前稳态值加 0.05 Pa。每隔 1 s 读一次压力，共取三点。令 <code>a = (P₂ − P₁)/(P₁ − P₀)</code>，按 <code>S = −V ln(a)/Δt</code> 求抽速，再从 <code>P∞ = (P₁ − aP₀)/(1 − a)</code> 反算总气载与进气。没有扰动时，恒定稳态的三个相同读数无法区分进气与抽速。这里在同一模型上合成、反算，不构成独立实机验证。</p><p>自动采用流量显示前馈、比例校正、限幅积分与一阶阀位响应。每步 0.1 s，控制器按当前压力和设定值之差调节阀门。若流量显示偏大，稳态积分会抵消前馈多给出的开度。关掉自动或手动改变阀位可观察偏差。</p></details>
+</article>
+</main>
+</body></html>

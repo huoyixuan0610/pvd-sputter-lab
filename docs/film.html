@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>片上量测实验室 · PVD</title><link rel="stylesheet" href="assets/filmstudy.css">
+<script defer src="assets/film.js"></script><script defer src="assets/filmstudy.js"></script></head>
+<body>
+<header><nav><a href="index.html">← 返回整机</a><strong>PVD <span>/</span> 片上量测实验室</strong><small>SIM　合成数据</small></nav></header>
+<main>
+<div class="headline"><div><p class="eyebrow">METROLOGY　/　01</p><h1>一片晶圆，两种判定</h1></div>
+<p>先看九点读数，再把最外圈测点从 120 mm 移到 135 mm。<br>在同一片上追查漏检发生在哪里。</p></div>
+<div class="cases" id="cases"></div>
+<section class="grid">
+<article class="controls"><h2>设定沉积条件</h2>
+<div id="knobs"></div>
+<p class="compact">靶源中心离轴 110 mm，高差 280 mm。以晶圆为坐标系，朝右为初始 +X，向上为 +Z。匀速，中心速率恒定。</p>
+<button class="solid" id="play">▶　重放生长</button>
+<div class="row"><span>开挡累计</span><output id="clock"></output></div><input aria-label="开挡进度" id="time" type="range" min="0" max="100" step=".1" value="100">
+<div class="row"><span>中心读数</span><output id="nm"></output></div>
+<div class="row"><span>累计转数</span><output id="revs"></output></div>
+<label class="small"><input type="checkbox" id="lock"> 全程固定色标，便于比较生长进度</label>
+</article>
+<article class="maps"><div class="duo">
+<div><h2>九点　<span>R ≤ 120 mm</span></h2><canvas width="600" height="445" id="nine" aria-label="九点量测图"></canvas><div class="calc" id="nineRead"></div></div>
+<div><h2>密图　<span>317 点 · R ≤ 135 mm</span></h2><canvas width="600" height="445" id="dense" aria-label="317点量测图"></canvas><div class="calc" id="denseRead"></div></div>
+</div>
+<div class="probe" id="probe" aria-live="polite"></div>
+<div class="small">点图查看最近测点。灰底表示未测区域或尚未生长。<span id="legend"></span></div>
+<div class="row tail"><div class="small">均值 84–92 nm，最低 ≥78 nm，NU &lt;13.5%。教学判据。</div><button id="csv">导出读数 CSV</button></div>
+</article>
+</section>
+<section class="grid lower">
+<article><p class="eyebrow">DIAGNOSIS　/　02</p><h2>加一片独立标准</h2>
+<p id="why"></p>
+<button id="reveal" class="solid" aria-expanded="false">测量 100 nm 标准片</button>
+<div id="reference" hidden></div>
+</article>
+<article><p class="eyebrow">SAMPLING　/　03</p><h2>换半径，还是加测点？</h2>
+<p>每次只改变一个因素。每行按本身的测点等权平均，标准固定。网格密度与覆盖半径都会影响判定。</p>
+<div class="scroll"><table><thead><tr><th>测量计划</th><th>均值 nm</th><th>最低 nm</th><th>NU %</th><th>判定</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<p id="finding"></p></article>
+</section>
+<article class="extra"><p class="eyebrow">UNCERTAINTY　/　04</p><h2>重复量测会改变结论吗？</h2>
+<p>下表独立于上方滑块。每档模拟 1,000 次量测，标准正态噪声按 0.20 nm 缩放。三种计划共用每次的仪器增益和重合点读数。数字是满足全部教学阈值的次数，参照为无噪声密图。</p>
+<div class="scroll"><table><thead><tr><th>速率 nm/s</th><th>参照</th><th>九点 R120</th><th>九点 R135</th><th>密图 R135</th></tr></thead><tbody id="audit"></tbody></table></div>
+<p>低读数可能来自实际速率，也可能来自量具。<b>参考片只识别本模型的共同增益。</b>单点标准无法排除非线性、测点漂移或基片材料差异。密图也不能证明整片达标，外缘 15 mm 未覆盖。</p>
+<a href="data/film-audit.csv" download>下载统计表</a>　<a href="data/film-doe.csv" download>下载随机区组实验</a>　<a href="data/film-oracle.csv" download>下载独立复核数据</a>
+</article>
+<footer>等效点源近似 · 无气体散射、靶面侵蚀与膜质模型 · 仅用于仿真教学</footer>
+</main><script src="assets/filmstudy.audit.js"></script></body></html>
